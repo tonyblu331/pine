@@ -3,6 +3,7 @@
 // `connect-src 'none'`). All communication with Design.tsx flows over a private MessageChannel
 // port transferred on boot before any design script runs, so design JavaScript can never spoof
 // host messages or trigger file writes.
+import { inspectLayout } from "./design/layout.ts";
 import { rewriteCssUrls } from "../../src/design.ts";
 
 type ToolMode = "select" | "annotate" | "preview";
@@ -14,6 +15,7 @@ type PatchDomMsg =
 	| { type: "patch-dom"; op: "setToken"; name: string; value: string };
 
 type InMsg =
+	| { type: "inspect-layout" }
 	| {
 			type: "render";
 			file: string;
@@ -931,6 +933,13 @@ function applyPatchDom(m: PatchDomMsg) {
 
 function handleMessage(m: InMsg) {
 	if (!m || typeof m !== "object") return;
+	if (m.type === "inspect-layout") {
+		const seq = renderSeq;
+		void document.fonts.ready.then(() => requestAnimationFrame(() => {
+			if (seq === renderSeq) tell({ type: "layout", ...inspectLayout(selectorFor) });
+		}));
+		return;
+	}
 	if (m.type === "render") {
 		void renderDocument(m);
 		return;

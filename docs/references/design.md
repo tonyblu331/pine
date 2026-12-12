@@ -45,6 +45,8 @@ Each agent stores workspaces under `~/.pine/agents/<agent-id>/designs/<workspace
 
 On desktop, select an HTML frame and choose **Compare screen sizes** in the toolbar. Pine opens separate sandboxed copies of the current artboard at 320, 768 and 1440 CSS pixels. Each copy runs its own scripts. Refresh to load newer edits and reset interactions. Closing the dialog discards the copies without changing the original frame or its history.
 
+Pine checks horizontal overflow and possible text clipping after fonts load. These are hints at the initial layout, not a continuous audit. Scroll containers, deliberate ellipses and line clamps are excluded from text warnings. Large pages can show partial results.
+
 All frames of the active workspace render together on one pan/zoom canvas.
 
 - **Pan & zoom**: scroll/trackpad or `Space` + drag (or drag empty canvas) to pan; pinch or
