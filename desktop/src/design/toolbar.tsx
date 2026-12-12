@@ -46,9 +46,11 @@ import { Tabs, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { TooltipContent, TooltipTrigger } from "@/components/ui/tooltip";
 import { cn } from "@/lib/utils";
 import type { DesignFrameLayout, DesignPreset, DesignWorkspaceInfo } from "../../../src/design.ts";
-import type { ToolMode } from "./types.ts";
+import type { FrameBundle, ToolMode } from "./types.ts";
+import { ResponsivePreview } from "./responsive.tsx";
 
 export interface DesignToolbarProps {
+	activeBundle?: FrameBundle;
 	workspace?: DesignWorkspaceInfo;
 	workspaces: DesignWorkspaceInfo[];
 	activeFrame?: DesignFrameLayout;
@@ -89,6 +91,7 @@ const FRAME_PRESETS: ReadonlyArray<{ preset: DesignPreset; addLabel: string; new
 ];
 
 export const DesignToolbar = memo(function DesignToolbar({
+	activeBundle,
 	workspace,
 	workspaces,
 	activeFrame,
@@ -377,6 +380,7 @@ export const DesignToolbar = memo(function DesignToolbar({
 					<span className="flex-1" />
 
 					{saving ? <Badge variant="secondary" className="text-[11px]">Saving…</Badge> : null}
+					{activeFrame?.kind === "html" && activeBundle && <ResponsivePreview key={JSON.stringify([workspace?.slug, activeBundle.file])} bundle={activeBundle} />}
 					{exporting ? <Badge variant="secondary" className="text-[11px]">Exporting {exporting}…</Badge> : null}
 
 					{pinCount ? (

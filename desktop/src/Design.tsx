@@ -2407,6 +2407,7 @@ export const DesignPanel = memo(function DesignPanel({ tab }: { tab: Tab }) {
 			) : null}
 
 			<DesignToolbar
+				activeBundle={store.viewsHere ? activeBundle : undefined}
 				workspace={workspace}
 				workspaces={workspaces}
 				activeFrame={activeFrame}
